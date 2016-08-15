@@ -1,6 +1,6 @@
 ## VideoIOView to LFView and GLLFView
-* LFView support preview for AVCaptureSession
-* GLLFView support RTMP playback and CIFilter image.
+* LFView supports preview for AVCaptureSession
+* GLLFView supports RTMP playback and CIFilter image.
 
 ### 0.3.x
 ```swift
