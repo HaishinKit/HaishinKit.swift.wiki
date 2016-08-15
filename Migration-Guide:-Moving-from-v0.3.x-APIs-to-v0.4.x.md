@@ -1,0 +1,20 @@
+## VideoIOView to LFView and GLLFView
+* LFView support preview for AVCaptureSession
+* GLLFView support RTMP playback and CIFilter image.
+
+### 0.3.x
+```swift
+var rtmpConnection:RTMPConnection = RTMPConnection()
+var rtmpStream = RTMPStream(rtmpConnection: rtmpConnection)
+
+view.addSubview(rtmpStream.view)
+```
+### 0.4.x
+```swift
+var lfView:GLLFView = GLLFView(frame: view.bounds)
+var rtmpConnection:RTMPConnection = RTMPConnection()
+var rtmpStream = RTMPStream(rtmpConnection: rtmpConnection)
+
+lfView.attachStream(rtmpStream)
+view.addSubview(lfView)
+```
