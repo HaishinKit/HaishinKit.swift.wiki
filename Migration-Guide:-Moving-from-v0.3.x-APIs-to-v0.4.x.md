@@ -21,7 +21,7 @@ lfView.attachStream(rtmpStream)
 view.addSubview(lfView)
 ```
 
-## AVMixer.class static methods are move to DeviceUtil.class
+## AVMixer.class static methods are moved to DeviceUtil.class
 ### 0.3.x
 ```swift
 httpStream.attachCamera(AVMixer.deviceWithPosition(.Back))
