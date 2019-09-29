@@ -48,4 +48,24 @@ rtmpStream.videoSettings = [
 ]
 ```
 # Remove asyncOrientation property.
+### 0.11.x
+```swift
+var rtmpStream = RTMPStream(connection: rtmpConnection)
+rtmpStream.asyncOrientation = true
+```
+### 1.0.0
+```swift
+var rtmpStream = RTMPStream(connection: rtmpConnection)
+if let orientation = DeviceUtil.videoOrientation(by: UIApplication.shared.statusBarOrientation) {
+    rtmpStream.orientation = orientation
+}
+NotificationCenter.default.addObserver(self, selector: #selector(on(_:)), name: UIDevice.orientationDidChangeNotification, object: nil)
 
+@objc
+private func on(_ notification: Notification) {
+  guard let orientation = DeviceUtil.videoOrientation(by: UIApplication.shared.statusBarOrientation) else {
+    return
+  }
+  rtmpStream.orientation = orientation
+}
+```
