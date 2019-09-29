@@ -56,7 +56,7 @@ rtmpConnection.addEventListener(Event.RTMP_STATUS, selector: #selector(rtmpStatu
 ```swift
 rtmpConnection.addEventListener(.rtmpStatus, selector: #selector(rtmpStatusHandler), observer: self)
 ```
-
+# Remove syncOrientation property.
 ### 1.0.0
 ```swift
 var rtmpStream = RTMPStream(connection: rtmpConnection)
