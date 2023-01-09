@@ -1,5 +1,5 @@
-# CaptureSettings
-## 1.3.0
+## CaptureSettings
+### 1.3.0
 ```swift
 stream.captureSettings = [
     .fps: 30, // FPS
@@ -11,7 +11,7 @@ stream.captureSettings = [
 ]
 ```
 
-## 1.4.0
+### 1.4.0
 ```swift
 stream.frameRate = 30.0
 stream.sessionPreset = .medium
@@ -30,8 +30,8 @@ do {
 }
 ```
 
-# Recording
-## 1.3.0
+## Recording
+### 1.3.0
 ```swift
 stream.recordSettings = [
   AVMediaType.audio: [
@@ -42,7 +42,7 @@ stream.recordSettings = [
 stream.startRecording()
 ```
 
-## 1.4.0
+### 1.4.0
 ```swift
 stream.startRecording([
   AVMediaType.audio: [
@@ -52,13 +52,13 @@ stream.startRecording([
 ])
 ```
 
-# ScreenCapture on iOS
-## 1.3.0
+## ScreenCapture on iOS
+### 1.3.0
 ```swift
 stream.attachScreen(ScreenCaptureSession(shared: UIApplication.shared))
 ```
 
-## 1.4.0
+### 1.4.0
 ```swift
 screen = IOUIScreenCaptureUnit(shared: UIApplication.shared)
 screen.delegate = stream
