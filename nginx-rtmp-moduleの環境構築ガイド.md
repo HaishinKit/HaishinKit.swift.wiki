@@ -1,4 +1,4 @@
-HaishinKitの検証向けに[nginx-rtmp-module](https://github.com/arut/nginx-rtmp-module)を利用したRTMPサーバー環境の構築方法について紹介します。
+[nginx-rtmp-module](https://github.com/arut/nginx-rtmp-module)を利用したRTMPサーバー環境の構築方法について紹介します。
 
 ## 前提条件
 次の環境で構築しました。
