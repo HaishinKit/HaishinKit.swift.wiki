@@ -30,6 +30,17 @@ do {
 }
 ```
 
+## muted
+### 1.3.0
+```swift
+stream.audioSettings[.muted] = true
+stream.videoSettings[.muted] = true
+```
+### 1.4.0
+```
+stream.hasAudio = false
+stream.hasVideo = false
+```
 ## Recording
 ### 1.3.0
 ```swift
