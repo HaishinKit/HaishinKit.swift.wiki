@@ -1,4 +1,5 @@
 ## 🎨 Migration Guide
+* [Moving from 1.5.5 APIs to 1.6.0](https://github.com/shogo4405/HaishinKit.swift/wiki/Moving-from-1.5.5-APIs-to-1.6.x)
 * [Moving from 1.5.5 APIs to 1.5.6](https://github.com/shogo4405/HaishinKit.swift/wiki/Moving-from-1.5.5-APIs-to-1.5.6)
 * [Moving from 1.4.x APIs to 1.5.5](https://github.com/shogo4405/HaishinKit.swift/wiki/Moving-from-1.4.x-APIs-to-1.5.5)
 * [Moving from 1.3.x APIs to 1.4.0](https://github.com/shogo4405/HaishinKit.swift/wiki/Moving-from-1.3.x-APIs-to-1.4.0)
