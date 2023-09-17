@@ -37,10 +37,12 @@ struct VideoCodecSettings: Codable {
 ```swift
 public class IOUIScreenCaptureUnit: NSObject, IOScreenCaptureUnit {
     public var frameInterval: Int = IOUIScreenCaptureUnit.defaultFrameInterval
+}
 ```
 
 ### 1.6.0
 ```swift
 public class IOUIScreenCaptureUnit: NSObject, IOScreenCaptureUnit {
     public var preferredFramesPerSecond: Int = IOUIScreenCaptureUnit.defaultPreferredFramesPerSecond
+}
 ```
