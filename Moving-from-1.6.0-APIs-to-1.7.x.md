@@ -35,3 +35,25 @@ public protocol NetStreamDelegate: AnyObject {
     func stream(_ stream: NetStream, audioErrorOccurred error: IOAudioUnitError)
 }
 ```
+
+## AudioEffect
+### 1.6.1
+```swift
+/// An object that apply an audio effect.
+open class AudioEffect: NSObject {
+    /// Executes to apply an audio effect.
+    open func execute(_ buffer: UnsafeMutableAudioBufferListPointer?, format: AudioStreamBasicDescription?) {
+    }
+}
+```
+
+### 1.7.0
+You can get PCM data, so please process it in this delegate.
+
+```swift
+/// The interface a NetStream uses to inform its delegate.
+public protocol NetStreamDelegate: AnyObject {
+    /// Tells the receiver an audio packet incoming.
+    func stream(_ stream: NetStream, didOutput audio: AVAudioBuffer, when: AVAudioTime)
+}
+```
