@@ -2,8 +2,7 @@
 ### 1.6.1
 ```swift
 open class NetStream: NSObject {
-    public var loopback: Bool
-
+    public var loopback: Bool { get set }
     public func appendSampleBuffer(_ sampleBuffer: CMSampleBuffer)
 }
 ```
@@ -11,8 +10,7 @@ open class NetStream: NSObject {
 ### 1.7.0
 ```swift
 open class NetStream: NSObject {
-   public var isMonitoringEnabled: Bool
-
+   public var isMonitoringEnabled: Bool { get set }
    public func append(_ sampleBuffer: CMSampleBuffer)
 }
 ```
