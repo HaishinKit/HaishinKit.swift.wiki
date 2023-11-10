@@ -1,5 +1,5 @@
 ## NetStream
-### 1.6.1
+### 1.6.x
 ```swift
 open class NetStream: NSObject {
     public var loopback: Bool { get set }
@@ -14,9 +14,23 @@ open class NetStream: NSObject {
    public func append(_ sampleBuffer: CMSampleBuffer)
 }
 ```
+## Recording
+### 1.6.x
+```swift
+stream.mixer.recorder.isRuning
+
+stream.mixer.recorder.delegate = self
+stream.startRecording(settings)
+```
+
+### 1.7.0
+```swift
+stream.isRecording
+stream.startRecording(self, settings: settings)
+```
 
 ## NetStreamDelegate
-### 1.6.1
+### 1.6.x
 ```swift
 /// The interface a NetStream uses to inform its delegate.
 public protocol NetStreamDelegate: AnyObject {
@@ -39,7 +53,7 @@ public protocol NetStreamDelegate: AnyObject {
 ```
 
 ## AudioEffect
-### 1.6.1
+### 1.6.x
 ```swift
 /// An object that apply an audio effect.
 open class AudioEffect: NSObject {
