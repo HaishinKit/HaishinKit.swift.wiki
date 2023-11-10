@@ -23,7 +23,7 @@ stream.mixer.recorder.delegate = self
 stream.startRecording(settings)
 ```
 
-### 1.7.0
+### 1.7.1
 ```swift
 stream.isRecording
 stream.startRecording(self, settings: settings)
