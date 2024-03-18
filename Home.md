@@ -9,5 +9,6 @@
 * [Moving from 0.11.x APIs to 1.0.0](https://github.com/shogo4405/HaishinKit.swift/wiki/Moving-from-0.11.x-APIs-to-1.0.0)
 * [Moving from 0.3.x APIs to v0.4.x](https://github.com/shogo4405/HaishinKit.swift/wiki/Moving-from-0.3.x-APIs-to-0.4.x)
 
-## 📓 テクニカルノート
+## 📓 Technical notes
+* [What environment is HaishinKit testing in?](https://github.com/shogo4405/HaishinKit.swift/wiki/What-environment-is-HaishinKit-testing-in%3F)
 * [環境構築ガイド](https://github.com/shogo4405/HaishinKit.swift/wiki/%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89)
