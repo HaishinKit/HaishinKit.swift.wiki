@@ -1,0 +1,26 @@
+# [v1](https://github.com/veovera/enhanced-rtmp/blob/main/docs/enhanced/enhanced-rtmp-v1.md)
+- [x] Enhancing onMetaData
+- [ ] Defining Additional Video Codecs
+  - [ ] Ingest
+    - [x] HEVC
+    - [ ] VP9
+    - [ ] AV1
+  - [ ] Playback
+    - [x] HEVC
+    - [ ] VP9
+    - [ ] AV1
+- [ ] Extending NetConnection connect Command
+- [ ] Metadata Frame
+ # [v2](https://github.com/veovera/enhanced-rtmp/blob/main/docs/enhanced/enhanced-rtmp-v2.md)
+- [ ] Enhancements to RTMP and FLV
+- [ ] Enhancing onMetaData
+- [ ] Reconnect Request
+- [ ] Enhanced Video
+  - [ ] Ingest
+    - [ ] VP8
+    - [ ] AV1(HDR)
+  - [ ] Playback
+    - [ ] VP8
+    - [ ] AV1(HDR)
+- [ ] Multitrack Streaming via Enhanced RTMP
+- [ ] Enhancing NetConnection connect Command
