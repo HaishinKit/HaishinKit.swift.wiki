@@ -1,0 +1,1 @@
+🇬🇧[HaishinKit.kt](https://github.com/shogo4405/HaishinKit.kt/wiki) | 🇯🇵[zenn](https://zenn.dev/shogo4405)
