@@ -1,0 +1,1 @@
+* [API Document](https://shogo4405.github.io/HaishinKit.swift/)
