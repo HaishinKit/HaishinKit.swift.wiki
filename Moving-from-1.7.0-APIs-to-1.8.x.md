@@ -17,6 +17,7 @@ recorder.delegate = self
 recorder.settings = [
 ]
 
+// Subscribes stream sample data.
 stream.addObserver(recorder)
 recorder.startRunning()
 recorder.isRunning.value
