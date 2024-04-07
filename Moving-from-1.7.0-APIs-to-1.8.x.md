@@ -6,6 +6,7 @@ stream.isRecording
 stream.startRecording(self, settings: settings)
 
 // Stop recording.
+stream.stopRecording()
 ```
 
 ### 1.8.0
