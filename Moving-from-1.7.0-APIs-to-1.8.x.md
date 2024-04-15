@@ -2,7 +2,7 @@
 
 ### 1.7.0
 ```swift
-stream.attachAudio(AVCaptureDevice.default(for: .audio)) { error in
+stream.attachAudio(AVCaptureDevice.default(for: .audio), automaticallyConfiguresApplicationAudioSession: true) { error in
     // print(error)
 }
 ```
