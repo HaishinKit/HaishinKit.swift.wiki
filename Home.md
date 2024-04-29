@@ -6,6 +6,7 @@
 * [Supports Enhanced RTMP Status](https://github.com/shogo4405/HaishinKit.swift/wiki/Supports-Enhanced-RTMP-Status)
 
 ## 🎨 Migration Guide
+* [Moving from 1.７.0 APIs to 1.8.x](https://github.com/shogo4405/HaishinKit.swift/wiki/Moving-from-1.7.0-APIs-to-1.8.x)
 * [Moving from 1.6.0 APIs to 1.7.0](https://github.com/shogo4405/HaishinKit.swift/wiki/Moving-from-1.6.0-APIs-to-1.7.x)
 * [Moving from 1.5.5 APIs to 1.6.0](https://github.com/shogo4405/HaishinKit.swift/wiki/Moving-from-1.5.5-APIs-to-1.6.x)
 * [Moving from 1.5.5 APIs to 1.5.6](https://github.com/shogo4405/HaishinKit.swift/wiki/Moving-from-1.5.5-APIs-to-1.5.6)
