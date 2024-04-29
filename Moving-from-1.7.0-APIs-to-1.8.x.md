@@ -13,9 +13,30 @@ stream.configuration { session in
     session.automaticallyConfiguresApplicationAudioSession = true
 }
 
-stream.attachAudio(AVCaptureDevice.default(for: .audio)) { unit, error in
+stream.attachAudio(AVCaptureDevice.default(for: .audio), track: 0) { unit, error in
 }
 ```
+
+## IOStream#attachVideo
+
+### 1.7.0
+```swift
+stream.attachCamera(AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back), channel: 0) { _, error in
+  if let error {
+    logger.warn(error)
+  }
+}
+```
+
+### 1.8.0
+```swift
+stream.attachCamera(AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back), track: 0) { _, error in
+  if let error {
+    logger.warn(error)
+  }
+}
+```
+
 
 ## IOStreamDelegate
 ### 1.7.0
@@ -65,15 +86,24 @@ stream.stopRecording()
 // Start recordings
 recorder = IOStreamRecorder()
 recorder.delegate = self
-recorder.settings = [
-]
 
 // Subscribes stream sample data.
 stream.addObserver(recorder)
 recorder.startRunning()
-recorder.isRunning.value
 
 // Stop recording.
 recorder.stopRunning()
 // stream.removeObserver(recorder) 
 ```
+
+## Rename
+|1.7.x|1.8.0|
+|:-|:-|
+|IOStreamDrawable|IOStreamView|
+|NetBitRateStrategyConvertible|IOStreamBitRateStrategyConvertible|
+|NetBitRateStats|IOStreamBitRateStats|
+|NetBitRateStrateg|IOStreamBitRateStrategy|
+|VideoAdaptiveNetBitRateStrategy|IOStreamVideoAdaptiveBitRateStrategy|
+|IORecorder|IOStreamRecorder|
+|IORecorderDelegate|IOStreamRecorderDelegate|
+|MultiCamCaptureSettings|IOVideoMixerSettings|
