@@ -94,7 +94,6 @@ stream.audioMixerSettings.tracks[0] = [
   )
 ]
 
-// 
 stream.audioSettings.bitRate = 64 * 1000
 ```
 
