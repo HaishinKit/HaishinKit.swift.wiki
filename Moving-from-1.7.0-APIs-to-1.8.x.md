@@ -111,7 +111,7 @@ stream.stopRecording()
 ### 1.8.0
 Internally, I am now handling data with more than 3 channels. If you encounter audio issues with IOStreamRecorder, it is recommended to set it back to a maximum of 2 channels when saving locally.
 ```swift
-let channels = max(stream.audioInputFormats[0].channels ?? 1, 2)
+let channels = max(stream.audioInputFormats[0]?.channels ?? 1, 2)
 stream.audioMixerSettings = .init(sampleRate: 0, channels: channels)
 ```
 
