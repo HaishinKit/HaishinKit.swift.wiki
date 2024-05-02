@@ -70,6 +70,34 @@ val observer = MyStreamObserver()
 stream.addObserver(observer)
 ```
 
+## IOStream.audioSettings
+### 1.7.x
+```swift
+stream.audioSettings = AudioCodecSettings(
+  bitRate: Int = 64 * 1000,
+  sampleRate: Float64 = 0,
+  channels: UInt32 = 0,
+  downmix: Bool = false,
+  channelMap: [Int]? = nil
+)
+```
+
+### 1.8.0
+Settings for audio mixing processes such as sample rate conversion have been transferred to audioMixerSettings.
+```swift
+stream.audioMixerSettings = .init(sampleRate: 0, channels: 0)
+stream.audioMixerSettings.tracks[0] = [
+  0: .init(
+    isMuted: Bool = false,
+    downmix: Bool = true,
+    channelMap: [Int]? = nil
+  )
+]
+
+// 
+stream.audioSettings.bitRate = 64 * 1000
+```
+
 ## Recording
 ### 1.7.1
 ```swift
