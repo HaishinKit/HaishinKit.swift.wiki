@@ -27,7 +27,7 @@ stream.videoMixerSettings = IOVideoMixerSettings(
 ```
 
 ### 1.9.0
-I have revised the API to allow for flexible layout configurations.　[Advanced Video Editing feature.](https://github.com/shogo4405/HaishinKit.swift/pull/1449)
+I have revised the API to allow for flexible layout configurations.[Advanced Video Editing feature.](https://github.com/shogo4405/HaishinKit.swift/pull/1449)
 There may be times when you want to use CMSampleBuffer directly for custom video editing or ReplayKit data. In such cases, please use `stream.videoMixerSettings.mode = .passthrough`.
 
 ```swift
