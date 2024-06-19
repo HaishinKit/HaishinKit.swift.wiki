@@ -41,4 +41,6 @@ videoScreenObject.horizontalAlignment = .left
 videoScreenObject.layoutMargin = .init(top: 16, left: 16, bottom: 0, right: 0)
 videoScreenObject.size = .init(width: 160 * 2, height: 90 * 2)
 try? stream.screen.addChild(videoScreenObject)
+
+stream.screen.startRunning()
 ```
