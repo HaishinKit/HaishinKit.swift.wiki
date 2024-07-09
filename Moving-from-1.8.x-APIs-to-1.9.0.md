@@ -31,7 +31,7 @@ I have revised the API to allow for flexible layout configurations.[Advanced Vid
 There may be times when you want to use CMSampleBuffer directly for custom video editing or ReplayKit data. In such cases, please use `stream.videoMixerSettings.mode = .passthrough`.
 
 ```swift
-srream.videoMixerSettings.mode = .offscreen
+stream.videoMixerSettings.mode = .offscreen
 stream.screen.size = .init(width: 720, height: 1280)
 stream.screen.backgroundColor = UIColor.white.cgColor
 
