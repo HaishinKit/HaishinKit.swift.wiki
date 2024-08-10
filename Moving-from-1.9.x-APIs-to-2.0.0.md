@@ -16,7 +16,6 @@ connection.delegate = self
 ```
 
 ### 2.0.0
-
 ```swift
 /// A type with a network bitrate strategy representation.
 public protocol NetworkBitRateStrategy {
@@ -41,6 +40,6 @@ final class MyNetworkBitRateStrategy: NetworkBitRateStrategy {
 }
 
 var stream: (any IOStream)
-var strategy = MyNetworkBitRateStrategy(0
+var strategy = MyNetworkBitRateStrategy()
 async stream.setBitrateStrategy(strategy)
 ```
