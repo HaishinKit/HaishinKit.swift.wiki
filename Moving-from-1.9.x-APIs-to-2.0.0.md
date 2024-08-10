@@ -1,4 +1,57 @@
-# RTMPConnectionDelegate
+- I will update the documentation based on the finalized sections. I aim to complete it before the 2.0.0 release.
+
+# RTMP
+## Signature
+|1.9.x|2.0.0|
+|:-|:-|
+|class RTMPConnection|actor RTMPConnection|
+|open class RTMPStream|actor RTMPStream|
+
+- nheritance is no longer possible due to the transition to actors. If you were using inheritance and are now facing issues, please let us know how you were using it, and I can discuss possible solutions.
+
+## EventHandle
+### 1.9.x
+- Discontinued event handling related to `addEventHandler`.
+```swift
+connection.addEventListener(.rtmpStatus, selector: #selector(rtmpStatusHandler), observer: self)
+connection.addEventListener(.ioError, selector: #selector(rtmpErrorHandler), observer: self)
+
+@objc
+private func rtmpStatusHandler(_ notification: Notification) {
+  let e = Event.from(notification)
+  guard let data: ASObject = e.data as? ASObject, let code: String = data["code"] as? String else {
+    return
+  }
+  logger.info(code)
+  switch code {
+  case RTMPConnection.Code.connectSuccess.rawValue:
+    stream?.play(Preference.default.streamName!)
+  case RTMPConnection.Code.connectFailed.rawValue, RTMPConnection.Code.connectClosed.rawValue:
+    connection?.connect(uri)
+  default:
+    break
+  }
+}
+```
+
+### 2.0.0
+```swift
+connection: RTMPConnection
+
+do {
+  let response = try await connection.connect(preference.uri ?? "")
+  logger.info(response)
+  let response = try await stream.publish(Preference.default.streamName)
+} catch RTMPConnection.Error.requestFailed(let response) {
+  logger.warn(response)
+} catch RTMPStream.Error.requestFailed(let response) {
+  logger.warn(response)
+} catch {
+  logger.warn(error)
+}
+```
+
+## RTMPConnectionDelegate
 ### 1.9.x
 ```swift
 /// The interface a RTMPConnectionDelegate uses to inform its delegate.
