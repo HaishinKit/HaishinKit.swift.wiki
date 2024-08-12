@@ -71,14 +71,14 @@ connection.delegate = self
 ### 2.0.0
 ```swift
 /// A type with a network bitrate strategy representation.
-public protocol NetworkBitRateStrategy {
+public protocol HKStreamBitRateStrategy {
   /// The mamimum video bitRate.
   var mamimumVideoBitRate: Int { get }
   /// The mamimum audio bitRate.
   var mamimumAudioBitRate: Int { get }
 
   /// Adjust a bitRate.
-  func adjustBitrate(_ event: NetworkMonitorEvent, stream: some IOStream)
+  func adjustBitrate(_ event: NetworkMonitorEvent, stream: some HKStream)
 }
 
 public enum NetworkMonitorEvent: Sendable {
@@ -87,12 +87,12 @@ public enum NetworkMonitorEvent: Sendable {
     case publishSufficientBWOccured(report: NetworkMonitorReport)
 }
 
-final class MyNetworkBitRateStrategy: NetworkBitRateStrategy {
-  func adjustBitrate(_ event: NetworkMonitorEvent, stream: some IOStream) {
+final class MyStreamBitRateStrategy: HKStreamBitRateStrategy {
+  func adjustBitrate(_ event: NetworkMonitorEvent, stream: some HKStream) {
   }
 }
 
-var stream: (any IOStream)
-var strategy = MyNetworkBitRateStrategy()
+var stream: (any HKStream)
+var strategy = MyStreamBitRateStrategy()
 async stream.setBitrateStrategy(strategy)
 ```
