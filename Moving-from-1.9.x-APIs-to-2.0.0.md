@@ -1,12 +1,87 @@
-- I will update the documentation based on the finalized sections. I aim to complete it before the 2.0.0 release.
+**I will update the documentation based on the finalized sections. I aim to complete it before the 2.0.0 release.**
+
+# IOStream
+I redesigned the system to address the demand for streaming to multiple services. The responsibilities are split into [MediaMixer](https://docs.haishinkit.com/swift/2.0.0/Actors/MediaMixer.html), which handles capture from the device, and [HKStream](https://docs.haishinkit.com/swift/2.0.0/Protocols/HKStream.html), which focuses on live streaming video and audio.
+
+## Attaching the view
+
+### 1.9.x
+```swift
+stream: IOStream
+view: MTHKView
+
+view.attachStream(stream)
+```
+
+### 2.0.0
+```swift
+mixer: MediaMixer
+stream: HKStream
+view: MTHKView
+// view2: MTHKView
+
+mixer.addOutput(stream)
+stream.addOutput(view)
+// stream.addOutput(view2)
+```
+It is possible to set multiple views on the mixer. This allows you to directly monitor the video CMSampleBuffer during capture. You can switch between views by changing the track. Setting track = UInt8.max makes it equivalent to the value being output to HKStream.
+```swift
+mixer: MediaMixer
+view0: MTHKView
+view1: MTHKView
+
+view0.track = 0
+view1.track = UInt8.max
+
+mixer.addOutput(view0)
+mixer.addOutput(view1)
+```
+
+## attachCamera, attachAudio
+### 1.9.x
+```swift
+stream: IOStream
+
+stream.attachCamera(AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back), track: 0) { _, error in
+  if let error {
+    logger.warn(error)
+  }
+}
+
+stream.attachAudio(AVCaptureDevice.default(for: .audio)) { _, error in
+  if let error {
+    logger.warn(error)
+  }
+}
+```
+
+### 2.0.x
+```swift
+mixer: MediaMixer
+stream: RTMPStream or SRTStream
+
+do {
+  try await mixer.attachVideo(AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back))
+} catch {
+  logger.warn(error)
+}
+
+do {
+  try await mixer.attachAudio(AVCaptureDevice.default(for: .audio))
+} catch {
+  logger.warn(error)
+}
+
+mixer.addOutput(stream)
+```
 
 # RTMP
 ## Signature
-- Inheritance is no longer possible due to the transition to actors. If you were using inheritance and are now facing issues, please let us know how you were using it, and I can discuss possible solutions.
+Inheritance is no longer possible due to the transition to actors. If you were using inheritance and are now facing issues, please let us know how you were using it, and I can discuss possible solutions.
 
 |1.9.x|2.0.0|
 |:-|:-|
-|class RTMPConnection|actor RTMPConnection|
+|public class RTMPConnection|actor RTMPConnection|
 |open class RTMPStream|actor RTMPStream|
 
 ## RTMPConnection
@@ -65,7 +140,7 @@ public actor RTMPConnection {
 
 ## EventHandle
 ### 1.9.x
-- Discontinued event handling related to `addEventHandler`.
+Discontinued event handling related to `addEventHandler`.
 ```swift
 connection.addEventListener(.rtmpStatus, selector: #selector(rtmpStatusHandler), observer: self)
 connection.addEventListener(.ioError, selector: #selector(rtmpErrorHandler), observer: self)
@@ -91,6 +166,7 @@ private func rtmpStatusHandler(_ notification: Notification) {
 ### 2.0.0
 ```swift
 connection: RTMPConnection
+stream: RTMPStream
 
 do {
   let response = try await connection.connect(preference.uri ?? "")
