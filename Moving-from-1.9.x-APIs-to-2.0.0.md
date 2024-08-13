@@ -2,12 +2,12 @@
 
 # RTMP
 ## Signature
+- Inheritance is no longer possible due to the transition to actors. If you were using inheritance and are now facing issues, please let us know how you were using it, and I can discuss possible solutions.
+
 |1.9.x|2.0.0|
 |:-|:-|
 |class RTMPConnection|actor RTMPConnection|
 |open class RTMPStream|actor RTMPStream|
-
-- Inheritance is no longer possible due to the transition to actors. If you were using inheritance and are now facing issues, please let us know how you were using it, and I can discuss possible solutions.
 
 ## RTMPConnection
 Regarding the specification of detailed properties.
