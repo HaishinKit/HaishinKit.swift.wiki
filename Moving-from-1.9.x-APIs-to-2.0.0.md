@@ -7,7 +7,61 @@
 |class RTMPConnection|actor RTMPConnection|
 |open class RTMPStream|actor RTMPStream|
 
-- nheritance is no longer possible due to the transition to actors. If you were using inheritance and are now facing issues, please let us know how you were using it, and I can discuss possible solutions.
+- Inheritance is no longer possible due to the transition to actors. If you were using inheritance and are now facing issues, please let us know how you were using it, and I can discuss possible solutions.
+
+## RTMPConnection
+Regarding the specification of detailed properties.
+
+### 1.9.x
+```swift
+public actor RTMPConnection {
+  /// Specifies the URL of .swf.
+  public var swfUrl: String?
+  /// Specifies the URL of an HTTP referer.
+  public var pageUrl: String?
+  /// Specifies the time to wait for TCP/IP Handshake done.
+  ...
+}
+```
+
+### 2.0.x
+The constructor now accepts it as an argument.
+```swift
+public actor RTMPConnection {
+  /// The URL of .swf.
+  public let swfUrl: String?
+  /// The URL of an HTTP referer.
+  public let pageUrl: String?
+  /// The name of application.
+  public let flashVer: String
+  /// The time to wait for TCP/IP Handshake done.
+  public let timeout: Int
+  /// The RTMP request timeout value. Defaul value is 500 msec.
+  public let requestTimeout: UInt64
+  /// The outgoing RTMPChunkSize.
+  public let chunkSize: Int
+  /// The dispatchQos for socket.
+  public let qualityOfService: HKDispatchQoS
+
+  /// Creates a new connection.
+  public init(
+    swfUrl: String? = nil,
+    pageUrl: String? = nil,
+    flashVer: String = RTMPConnection.defaultFlashVer,
+    timeout: Int = RTMPConnection.defaultTimeout,
+    requestTimeout: UInt64 = RTMPConnection.defaultRequestTimeout,
+    chunkSize: Int = RTMPConnection.defaultChunkSizeS,
+    qualityOfService: HKDispatchQoS = .userInitiated) {
+    self.swfUrl = swfUrl
+    self.pageUrl = pageUrl
+    self.flashVer = flashVer
+    self.timeout = timeout
+    self.requestTimeout = requestTimeout
+    self.chunkSize = chunkSize
+    self.qualityOfService = qualityOfService
+  }
+}
+```
 
 ## EventHandle
 ### 1.9.x
