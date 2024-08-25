@@ -201,14 +201,14 @@ connection.delegate = self
 ### 2.0.0
 ```swift
 /// A type with a network bitrate strategy representation.
-public protocol HKStreamBitRateStrategy {
+public protocol HKStreamBitRateStrategy: Sendable {
   /// The mamimum video bitRate.
   var mamimumVideoBitRate: Int { get }
   /// The mamimum audio bitRate.
   var mamimumAudioBitRate: Int { get }
 
   /// Adjust a bitRate.
-  func adjustBitrate(_ event: NetworkMonitorEvent, stream: some HKStream)
+  func adjustBitrate(_ event: NetworkMonitorEvent, stream: some HKStream) async
 }
 
 /// An enumeration that indicate the network monitor event.
