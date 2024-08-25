@@ -211,14 +211,18 @@ public protocol HKStreamBitRateStrategy {
   func adjustBitrate(_ event: NetworkMonitorEvent, stream: some HKStream)
 }
 
+/// An enumeration that indicate the network monitor event.
 public enum NetworkMonitorEvent: Sendable {
-    case status(report: NetworkMonitorReport)
-    case publishInsufficientBWOccured(report: NetworkMonitorReport)
-    case publishSufficientBWOccured(report: NetworkMonitorReport)
+  /// To update statistics.
+  case status(report: NetworkMonitorReport)
+  /// To publish sufficient bandwidth occured.
+  case publishInsufficientBWOccured(report: NetworkMonitorReport)
+  /// To reset statistics.
+  case reset
 }
 
-final class MyStreamBitRateStrategy: HKStreamBitRateStrategy {
-  func adjustBitrate(_ event: NetworkMonitorEvent, stream: some HKStream) {
+final final actor MyStreamBitRateStrategy: HKStreamBitRateStrategy {
+  func adjustBitrate(_ event: NetworkMonitorEvent, stream: some HKStream) async {
   }
 }
 
