@@ -247,3 +247,14 @@ async stream.setBitrateStrategy(strategy)
 # Others
 ## Discontinued
 - Support [Cartahge](https://github.com/Carthage/Carthage).
+
+## ASClass
+|1.9.x|2.0.0|
+|:-|:-|
+|ASObject|AMFObject|
+|ASUndefined|AMFUndefined|
+|ASTypedObject|AMFTypedObject|
+|ASArray|AMFArray|
+|ASXMLDocument|AMFXMLDocument|
+|ASXMLDocument|AMFXMLDocument|
+|ASXML|AMFXML|
