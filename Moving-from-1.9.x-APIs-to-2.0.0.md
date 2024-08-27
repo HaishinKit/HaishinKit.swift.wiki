@@ -76,6 +76,11 @@ mixer.addOutput(stream)
 ```
 
 # RTMP
+
+## Discontinued
+- RTMPT, RTMPTS protocols.
+  - I decided this because I judged the usage frequency to be low.
+
 ## Signature
 Inheritance is no longer possible due to the transition to actors. If you were using inheritance and are now facing issues, please let us know how you were using it, and I can discuss possible solutions.
 
@@ -230,3 +235,14 @@ var stream: (any HKStream)
 var strategy = MyStreamBitRateStrategy()
 async stream.setBitrateStrategy(strategy)
 ```
+
+# SRT
+## Signature
+|1.9.x|2.0.0|
+|:-|:-|
+|public class SRTConnection|actor SRTConnection|
+|final class SRTStream|actor SRTStream|
+
+# Others
+## Discontinued
+- Support [Cartahge](https://github.com/Carthage/Carthage).
