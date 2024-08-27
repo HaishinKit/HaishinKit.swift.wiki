@@ -121,7 +121,7 @@ public actor RTMPConnection {
   /// The outgoing RTMPChunkSize.
   public let chunkSize: Int
   /// The dispatchQos for socket.
-  public let qualityOfService: HKDispatchQoS
+  public let qualityOfService: DispatchQoS
 
   /// Creates a new connection.
   public init(
@@ -131,7 +131,7 @@ public actor RTMPConnection {
     timeout: Int = RTMPConnection.defaultTimeout,
     requestTimeout: UInt64 = RTMPConnection.defaultRequestTimeout,
     chunkSize: Int = RTMPConnection.defaultChunkSizeS,
-    qualityOfService: HKDispatchQoS = .userInitiated) {
+    qualityOfService: DispatchQoS = .userInitiated) {
     self.swfUrl = swfUrl
     self.pageUrl = pageUrl
     self.flashVer = flashVer
