@@ -76,6 +76,63 @@ do {
 mixer.addOutput(stream)
 ```
 
+## Recording
+### 1.9.x
+
+```swift
+stream = RTMPStream()
+recorder = IOStreamRecorder()
+stream.addObserver(recorder)
+
+recorder.delegate = self
+recorder.startRunning()
+recorder.stopRunning()
+
+extension IngestViewController: IOStreamRecorderDelegate {
+    // MARK: IOStreamRecorderDelegate
+    func recorder(_ recorder: IOStreamRecorder, errorOccured error: IOStreamRecorder.Error) {
+        logger.error(error)
+    }
+
+    func recorder(_ recorder: IOStreamRecorder, finishWriting writer: AVAssetWriter) {
+        PHPhotoLibrary.shared().performChanges({() -> Void in
+            PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: writer.outputURL)
+        }, completionHandler: { _, error -> Void in
+            do {
+                try FileManager.default.removeItem(at: writer.outputURL)
+            } catch {
+                logger.warn(error)
+            }
+        })
+    }
+}
+```
+
+### 2.0.0
+```swift
+stream: RTMPStream or SRTStream
+recorder: HKStreamRecorder
+
+stream.addOutput(recorder)
+
+do {
+  try await recorder.startRecording()
+} catch {
+  print(error)
+}
+
+do {
+  let outputURL = try await recorder.stopRecording()
+  PHPhotoLibrary.shared().performChanges({() -> Void in
+    PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: outputURL)
+  }, completionHandler: { _, error -> Void in
+    try? FileManager.default.removeItem(at: outputURL)
+  }
+} catch {
+  print(error)
+}
+```
+
 # RTMP
 
 ## Discontinued
