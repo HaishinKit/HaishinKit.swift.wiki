@@ -8,18 +8,18 @@ I redesigned the system to address the demand for streaming to multiple services
 
 ### 1.9.x
 ```swift
-stream: IOStream
-view: MTHKView
+stream = IOStream()
+view = MTHKView()
 
 view.attachStream(stream)
 ```
 
 ### 2.0.0
 ```swift
-mixer: MediaMixer
-stream: HKStream
-view: MTHKView
-// view2: MTHKView
+mixer = MediaMixer()
+stream = HKStream()
+view = MTHKView()
+// view2 = MTHKView()
 
 mixer.addOutput(stream)
 stream.addOutput(view)
@@ -27,9 +27,9 @@ stream.addOutput(view)
 ```
 It is possible to set multiple views on the mixer. This allows you to directly monitor the video CMSampleBuffer during capture. You can switch between views by changing the track. Setting track = UInt8.max makes it equivalent to the value being output to HKStream.
 ```swift
-mixer: MediaMixer
-view0: MTHKView
-view1: MTHKView
+mixer = MediaMixer()
+view0 = MTHKView()
+view1 = MTHKView()
 
 view0.track = 0
 view1.track = UInt8.max
@@ -41,7 +41,7 @@ mixer.addOutput(view1)
 ## attachCamera, attachAudio
 ### 1.9.x
 ```swift
-stream: IOStream
+stream = IOStream()
 
 stream.attachCamera(AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back), track: 0) { _, error in
   if let error {
@@ -58,8 +58,8 @@ stream.attachAudio(AVCaptureDevice.default(for: .audio)) { _, error in
 
 ### 2.0.x
 ```swift
-mixer: MediaMixer
-stream: RTMPStream or SRTStream
+mixer = MediaMixer()
+stream = RTMPStream() // or SRTStream
 
 do {
   try await mixer.attachVideo(AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back))
@@ -110,8 +110,8 @@ extension IngestViewController: IOStreamRecorderDelegate {
 
 ### 2.0.0
 ```swift
-stream: RTMPStream or SRTStream
-recorder: HKStreamRecorder
+stream = RTMPStream() // or SRTStream()
+recorder = HKStreamRecorder()
 
 stream.addOutput(recorder)
 
@@ -228,8 +228,8 @@ private func rtmpStatusHandler(_ notification: Notification) {
 
 ### 2.0.0
 ```swift
-connection: RTMPConnection
-stream: RTMPStream
+connection = RTMPConnection()
+stream = RTMPStream(connection: connection)
 
 do {
   let response = try await connection.connect(preference.uri ?? "")
