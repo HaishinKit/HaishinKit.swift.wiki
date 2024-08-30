@@ -213,7 +213,7 @@ private func rtmpStatusHandler(_ notification: Notification) {
   logger.info(code)
   switch code {
   case RTMPConnection.Code.connectSuccess.rawValue:
-    stream?.play(Preference.default.streamName!)
+    stream?.publish(Preference.default.streamName!) // or play
   case RTMPConnection.Code.connectFailed.rawValue, RTMPConnection.Code.connectClosed.rawValue:
     connection?.connect(uri)
   default:
@@ -229,8 +229,7 @@ stream = RTMPStream(connection: connection)
 
 do {
   let response = try await connection.connect(preference.uri ?? "")
-  logger.info(response)
-  let response = try await stream.publish(Preference.default.streamName)
+  try await stream.publish(Preference.default.streamName) // or play
 } catch RTMPConnection.Error.requestFailed(let response) {
   logger.warn(response)
 } catch RTMPStream.Error.requestFailed(let response) {
