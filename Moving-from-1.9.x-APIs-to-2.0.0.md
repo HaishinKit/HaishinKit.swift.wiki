@@ -123,7 +123,7 @@ do {
     PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: outputURL)
   }, completionHandler: { _, error -> Void in
     try? FileManager.default.removeItem(at: outputURL)
-  }
+  })
 } catch {
   print(error)
 }
