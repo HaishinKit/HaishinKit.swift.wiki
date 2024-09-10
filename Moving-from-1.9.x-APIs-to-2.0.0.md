@@ -31,8 +31,8 @@ mixer = MediaMixer()
 view0 = MTHKView()
 view1 = MTHKView()
 
-view0.track = 0
-view1.track = UInt8.max
+view0.videoTrackId = 0
+view1.videoTrackId = UInt8.max
 
 mixer.addOutput(view0)
 mixer.addOutput(view1)
