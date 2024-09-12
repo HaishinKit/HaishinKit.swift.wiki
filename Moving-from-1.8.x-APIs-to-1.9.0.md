@@ -44,3 +44,17 @@ try? stream.screen.addChild(videoScreenObject)
 
 stream.screen.startRunning()
 ```
+
+## Apply VideoEffect
+Up until version 1.8.x, VisualEffect was applied by default. Starting from version 1.9.0, it has been integrated as part of the Offscreen rendering API, so the following settings will be required.
+
+### 1.8.0
+```swift
+// no op
+```
+
+### 1.9.0
+```swift
+stream.videoMixerSettings.mode = .offscreen
+stream.screen.startRunning()
+```
