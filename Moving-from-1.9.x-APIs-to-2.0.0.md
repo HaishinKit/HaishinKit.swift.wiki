@@ -337,3 +337,34 @@ async stream.setBitrateStrategy(strategy)
 |ASXMLDocument|AMFXMLDocument|
 |ASXMLDocument|AMFXMLDocument|
 |ASXML|AMFXML|
+
+## KVO
+With the main classes becoming actors, KVO with @objc is no longer possible. It has been changed to the @Published property wrapper.
+
+### 1.9.x
+```swift
+private var keyValueObservations: [NSKeyValueObservation] = []
+
+let keyValueObservation = connection.observe(\.connected, options: [.new,
+.old]) { [weak self] _, _ in
+  guard let self = self else {
+    return
+  }
+  if connection.connected {
+    // do something
+  } else {
+    // do something
+  }
+}
+
+keyValueObservations.append(keyValueObservation)
+```
+
+### 2.0.0
+```swift
+private var cancellables: Set<AnyCancellable> = []
+
+await connection.$connected.sink {
+ print("receive: \($0)") }
+.store(in: &cancellables)
+```
