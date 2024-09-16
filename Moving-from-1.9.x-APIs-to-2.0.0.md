@@ -56,6 +56,21 @@ stream.attachAudio(AVCaptureDevice.default(for: .audio)) { _, error in
 }
 ```
 
+```swift
+guard
+  let device = stream.videoCapture(for: 0)?.device, device.isFocusPointOfInterestSupported else {
+  return
+}
+do {
+  try device.lockForConfiguration()
+  device.focusPointOfInterest = pointOfInterest
+  device.focusMode = .continuousAutoFocus
+  device.unlockForConfiguration()
+} catch let error as NSError {
+  logger.error("while locking device for focusPointOfInterest: \(error)")
+            }
+```
+
 ### 2.0.x
 ```swift
 mixer = MediaMixer()
@@ -74,6 +89,18 @@ do {
 }
 
 mixer.addOutput(stream)
+```
+
+```swift
+try await mixer.configuration(video: 0) { unit in
+  guard let device = unit.device else {
+    return
+  }
+  try device.lockForConfiguration()
+  device.focusPointOfInterest = pointOfInterest
+  device.focusMode = .continuousAutoFocus
+  device.unlockForConfiguration()
+}
 ```
 
 ## Recording
