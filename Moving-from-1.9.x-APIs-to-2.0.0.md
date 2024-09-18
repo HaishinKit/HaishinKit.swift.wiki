@@ -368,3 +368,7 @@ await connection.$connected.sink {
  print("receive: \($0)") }
 .store(in: &cancellables)
 ```
+
+## Others
+- Flutter Plugin migration example:
+  - https://github.com/shogo4405/HaishinKit.dart/pull/67
