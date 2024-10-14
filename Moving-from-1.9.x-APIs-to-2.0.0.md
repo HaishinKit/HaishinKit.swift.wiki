@@ -1,6 +1,3 @@
-- **I will update the documentation based on the finalized sections. I aim to complete it before the 2.0.0 release.**
-- The update to Swift 6.0 will be done in version 2.1.0 + Xcode 16.0. Version 2.0.0 targets Swift 5.10 + Xcode 15.4, which is compatible with Swift 6.0.
-
 # IOStream
 I redesigned the system to address the demand for streaming to multiple services. The responsibilities are split into [MediaMixer](https://docs.haishinkit.com/swift/2.0.0/Actors/MediaMixer.html), which handles capture from the device, and [HKStream](https://docs.haishinkit.com/swift/2.0.0/Protocols/HKStream.html), which focuses on live streaming video and audio.
 
@@ -101,6 +98,25 @@ try await mixer.configuration(video: 0) { unit in
   device.focusMode = .continuousAutoFocus
   device.unlockForConfiguration()
 }
+```
+
+## Playback
+If you want to play audio, please attach a single-instance AudioPlayer. AudioPlayer is a wrapper for AVAudioEngine.
+### 1.9.x
+```swift
+stream = RTMPStream()
+
+stream.play("streamName")
+```
+
+### 2.0.x
+```swift
+audioPlayer = AudioPlauer(AVAudioEngine())
+
+stream = RTMPStream()
+stream.attachAudioPlayer(audioPlayer)
+
+stream.play("streamName")
 ```
 
 ## Recording
