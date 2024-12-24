@@ -1,0 +1,1 @@
+This document is [originally](https://github.com/shogo4405/HaishinKit.swift/wiki/%E4%B8%8D%E5%85%B7%E5%90%88%E5%A0%B1%E5%91%8A%E3%81%AB%E6%B1%82%E3%82%81%E3%82%8B%E5%9F%BA%E6%BA%96) written in Japanese. The translation provided here was done by ChatGPT.
