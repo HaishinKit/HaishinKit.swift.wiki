@@ -45,3 +45,25 @@ await mixer.addOutput(view)
 await mixer.startRunning()
 ```
 
+## frameRate
+Frame rate specification has been changed to allow separate settings for output configuration and camera input.
+
+### 2.0.x
+```swift
+await mixer.setFrameRate(fps)
+```
+
+### 2.1.0
+```swift
+// Sets to video camera capture frameRate.
+try? await mixer.configuration(video: 0) { video in
+  do {
+    try video.setFrameRate(fps)
+  } catch {
+    logger.error(error)
+  }
+}
+
+// Sets to output frameRate.
+try await mixer.setFrameRate(fps)
+```
