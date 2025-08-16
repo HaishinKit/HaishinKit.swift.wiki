@@ -387,4 +387,4 @@ await connection.$connected.sink {
 
 ## Others
 - Flutter Plugin migration example:
-  - https://github.com/shogo4405/HaishinKit.dart/pull/67
+  - https://github.com/HaishinKit/HaishinKit.dart/pull/67
