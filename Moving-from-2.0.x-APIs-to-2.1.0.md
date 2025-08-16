@@ -18,6 +18,16 @@ import RTMPHaishinKit
 let connection = RTMPConnection()
 ```
 
+## Package Manager
+[As previously announced](https://github.com/HaishinKit/HaishinKit.swift/discussions/1672), support for CocoaPods has been discontinued.
+
+### 2.0.x
+- [x] CocoaPods
+- [x] SwiftPM
+
+### 2.1.0
+- [x] SwiftPM
+
 # MediaMixer
 
 ## Change in behavior
