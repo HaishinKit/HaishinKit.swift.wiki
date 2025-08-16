@@ -1,5 +1,6 @@
 # Package
 In this version, we have restructured the module configuration. The RTMP-related features that were previously in HaishinKit have been moved to RTMPHaishinKit.
+Several classes that were previously at the public level have been changed to package-level and are no longer exposed.
 
 ## Import
 
