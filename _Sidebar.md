@@ -1,1 +1,1 @@
-* [API Document](https://docs.haishinkit.com/swift/latest/)
+* [API Document](https://docs.haishinkit.com/swift/latest/documentation/)
