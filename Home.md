@@ -1,3 +1,6 @@
+To improve SwiftDoc and AI friendliness, documentation has been added to the repository.
+Please see the [Docs.docc](https://github.com/HaishinKit/HaishinKit.swift/tree/main/HaishinKit/Sources/Docs.docc) directories for details.
+
 ## 📓 Technical notes
 * [What environment is HaishinKit testing in?](https://github.com/shogo4405/HaishinKit.swift/wiki/What-environment-is-HaishinKit-testing-in%3F)
 * [環境構築ガイド](https://github.com/shogo4405/HaishinKit.swift/wiki/%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89)
