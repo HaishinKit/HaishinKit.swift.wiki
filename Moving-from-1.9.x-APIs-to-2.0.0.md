@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> This guide has moved to [Docs.docc](https://github.com/HaishinKit/HaishinKit.swift/blob/main/HaishinKit/Sources/Docs.docc/migration-1.9.x-to-2.0.0.md). Future updates will be made there.
+> See the [Migration Guide index](https://github.com/HaishinKit/HaishinKit.swift/blob/main/HaishinKit/Sources/Docs.docc/migration-guide.md) for all available guides.
+
 # IOStream
 I redesigned the system to address the demand for streaming to multiple services. The responsibilities are split into [MediaMixer](https://docs.haishinkit.com/swift/2.0.0/Actors/MediaMixer.html), which handles capture from the device, and [HKStream](https://docs.haishinkit.com/swift/2.0.0/Protocols/HKStream.html), which focuses on live streaming video and audio.
 

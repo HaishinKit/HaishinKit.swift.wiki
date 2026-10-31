@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> This guide has moved to [Docs.docc](https://github.com/HaishinKit/HaishinKit.swift/blob/main/HaishinKit/Sources/Docs.docc/migration-1.4.x-to-1.5.5.md). Future updates will be made there.
+> See the [Migration Guide index](https://github.com/HaishinKit/HaishinKit.swift/blob/main/HaishinKit/Sources/Docs.docc/migration-guide.md) for all available guides.
+
 ## VideoSettings
 ### 1.4.0
 ```swift

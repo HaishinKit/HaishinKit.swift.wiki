@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> This guide has moved to [Docs.docc](https://github.com/HaishinKit/HaishinKit.swift/blob/main/HaishinKit/Sources/Docs.docc/migration-1.0.x-to-1.1.0.md). Future updates will be made there.
+> See the [Migration Guide index](https://github.com/HaishinKit/HaishinKit.swift/blob/main/HaishinKit/Sources/Docs.docc/migration-guide.md) for all available guides.
+
  # RTMPStreamDelegate
 
 |1.0.x|1.1.0|

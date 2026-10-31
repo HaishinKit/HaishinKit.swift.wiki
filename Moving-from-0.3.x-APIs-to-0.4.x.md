@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> This guide has moved to [Docs.docc](https://github.com/HaishinKit/HaishinKit.swift/blob/main/HaishinKit/Sources/Docs.docc/migration-0.3.x-to-0.4.x.md). Future updates will be made there.
+> See the [Migration Guide index](https://github.com/HaishinKit/HaishinKit.swift/blob/main/HaishinKit/Sources/Docs.docc/migration-guide.md) for all available guides.
+
 ## VideoIOView to LFView and GLLFView
 * LFView supports preview for AVCaptureSession
 * GLLFView supports RTMP playback and CIFilter image.
